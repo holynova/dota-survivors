@@ -60,7 +60,8 @@ function arc(s, b, origin, to, n, damage) {
 
 export function shoot(s, from, angle, kind, damage, pierce = 1) {
   const hostile = kind === 'bolt' || kind === 'orb';
-  const speed = hostile ? (kind === 'orb' ? 186 : 270) : kind === 'arrow' ? 670 : 510;
+  const speed =
+    kind === 'needle' ? 960 : hostile ? (kind === 'orb' ? 186 : 270) : kind === 'arrow' ? 670 : 510;
   s.projectiles.push({
     id: s.uid++,
     x: from.x,
@@ -132,19 +133,49 @@ function autoAttack(s, b) {
       hit(s, b, e, b.power);
       count++;
     }
-    heal(s, (1.5 + 0.5 * mastery) * Math.min(4, count), false);
+    const leech = s.talent === 'lion' && p.hp < p.maxHp / 2 ? 2 : 1;
+    heal(s, (1.5 + 0.5 * mastery) * Math.min(4, count) * leech, false);
+    if (s.talent === 'comet' && every(4)) {
+      emit(s, 'meteor', target);
+      blast(s, b, target, 145 * b.reach, b.power * 3, 'fire');
+    }
     if (every(2)) {
       const n = 1 + mastery;
       for (let i = 0; i < n; i++)
         shoot(s, p, angle + 0.32 * (i - (n - 1) / 2), 'shard', b.power * 0.72, 6);
     }
   } else if (s.hero === 'frost') {
+    if (s.talent === 'needle' && every(3)) shoot(s, p, angle, 'needle', 4 * b.power, 108);
+    if (s.talent === 'echo' && every(4)) {
+      for (const side of [-1, 1]) {
+        const ghost = {
+          x: p.x - Math.sin(angle) * 71 * side,
+          y: p.y + Math.cos(angle) * 71 * side,
+          r: p.r,
+        };
+        confine(ghost);
+        const aim = bearing(ghost, target);
+        emit(s, 'echo', ghost, { angle: aim });
+        for (const j of [-1, 0, 1]) shoot(s, ghost, aim + j * 0.16, 'arrow', b.power, 4);
+      }
+    }
     const n = 3 + mastery;
     for (let i = 0; i < n; i++) {
       const spread = i === 0 ? 0 : Math.ceil(i / 2) * (i % 2 ? 1 : -1) * 0.185;
       shoot(s, p, angle + spread, 'arrow', b.power, 3 + mastery);
     }
   } else {
+    if (s.talent === 'vortex' && every(4)) {
+      for (const e of s.enemies) {
+        if (e.elite || distSq(target, e) > (210 * b.reach) ** 2) continue;
+        const old = { x: e.x, y: e.y };
+        e.x += (target.x - e.x) * 0.6;
+        e.y += (target.y - e.y) * 0.6;
+        confine(e);
+        emit(s, 'pull', old, { x2: e.x, y2: e.y });
+      }
+      blast(s, b, target, 98 * b.reach, b.power * 1.7, 'storm');
+    }
     arc(s, b, p, target, 4 + mastery, b.power);
   }
 
@@ -183,7 +214,7 @@ function ultimate(s, b) {
     for (let i = 0; i < 36; i++) shoot(s, p, p.angle + (TAU * i) / 36, 'arrow', b.power * 1.8, 10);
     p.barrage = 0.29;
   } else {
-    p.strikes = 6;
+    p.strikes = s.talent === 'spear' ? 10 : 6;
     p.stormCd = 0;
   }
 }
@@ -204,6 +235,7 @@ function summonAttacks(s, b) {
 
 export function act(s, b, input) {
   const p = s.player;
+  const endingDash = p.dashing > 0 && p.dashing <= DT;
   for (const key of ['cd', 'invuln', 'face', 'dashCd', 'dashing', 'frenzy', 'stormCd'])
     p[key] = Math.max(0, p[key] - DT);
   for (const key of ['haste', 'fury']) p.buffs[key] = Math.max(0, p.buffs[key] - DT);
@@ -218,6 +250,7 @@ export function act(s, b, input) {
     p.dashing = 0.18;
     p.dashAngle = angle;
     p.invuln = Math.max(0.35, p.invuln);
+    if (s.talent === 'winter') blast(s, b, p, 190 * b.reach, b.power * 2, 'ice', 2);
     emit(s, 'dash', p, { angle });
   }
   const moveAngle = p.dashing ? p.dashAngle : angle;
@@ -228,6 +261,10 @@ export function act(s, b, input) {
   p.y += p.vy * DT;
   confine(p);
 
+  if (endingDash && s.talent === 'spin') {
+    for (let j = 0; j < 12; j++) shoot(s, p, p.angle + (TAU * j) / 12, 'shard', b.power * 1.75, 7);
+    emit(s, 'slash', p, { angle: p.angle, r: 160 * b.reach, width: TAU });
+  }
   if (input.ult && p.charge >= 100) ultimate(s, b);
   if (p.strikes > 0 && p.stormCd <= 0) {
     const e = nearest(s, p, 590, true);

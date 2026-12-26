@@ -1,9 +1,9 @@
-import { HEROES, SKILLS, ITEMS, ENEMIES, RUNES } from './content.js';
+import { HEROES, SKILLS, ITEMS, ENEMIES, RUNES, TALENTS } from './content.js';
 import { DT, radial, TAU } from './geometry.js';
 import { emit, stats, refresh, checkLevel } from './progression.js';
 import { act, moveProjectiles } from './actions.js';
 import { spawn, director, reap, moveEnemies, collect } from './enemies.js';
-export { HEROES, SKILLS, ITEMS, ENEMIES, RUNES, MASTERY } from './content.js';
+export { HEROES, SKILLS, ITEMS, ENEMIES, RUNES, MASTERY, TALENTS } from './content.js';
 export { DT, WORLD } from './geometry.js';
 export {
   stats,
@@ -50,6 +50,7 @@ export function createGame({ hero = 'ember', mode = 'normal', seed = Date.now() 
     xp: 0,
     xpNext: trial ? 30 : 12,
     items: [],
+    talent: null,
     skills: Object.fromEntries(Object.keys(SKILLS).map((k) => [k, 0])),
     choices: [],
     evolution: null,
@@ -178,9 +179,15 @@ export function restoreGame(snapshot) {
     if (s.status === 'evolution' && (!s.items.includes(s.evolution) || !ITEMS[s.evolution].parts))
       return null;
     if (
+      (s.talent != null &&
+        (!Object.hasOwn(TALENTS, s.talent) || TALENTS[s.talent].hero !== s.hero || s.level < 6)) ||
       !Array.isArray(s.choices) ||
       s.choices.length !== (s.status === 'levelup' ? 3 : 0) ||
-      s.choices.some((c) => !Object.hasOwn(SKILLS, c.id) || c.level !== s.skills[c.id] + 1)
+      s.choices.some((c) =>
+        Object.hasOwn(TALENTS, c.id)
+          ? s.level !== 6 || !!s.talent || TALENTS[c.id].hero !== s.hero
+          : !Object.hasOwn(SKILLS, c.id) || c.level !== s.skills[c.id] + 1
+      )
     )
       return null;
     for (const key of ['enemies', 'summons', 'projectiles', 'drops', 'zones']) {

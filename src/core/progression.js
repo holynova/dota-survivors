@@ -1,4 +1,4 @@
-import { HEROES, ITEMS, SKILLS, MASTERY } from './content.js';
+import { HEROES, ITEMS, SKILLS, MASTERY, TALENTS } from './content.js';
 
 export function random(s) {
   // Save the integer state so resumed runs have exactly the same future rolls.
@@ -30,7 +30,11 @@ export function stats(s) {
       hero.power *
       (1 + 0.2 * a.power + 0.18 * blade + 0.1 * coil + 0.025 * (s.level - 1)) *
       (s.player.buffs.fury > 0 ? 2 : 1),
-    interval: hero.interval / (1 + 0.16 * a.tempo + 0.16 * wing) / (s.player.frenzy > 0 ? 2 : 1),
+    interval:
+      hero.interval /
+      (1 + 0.16 * a.tempo + 0.16 * wing) /
+      (s.player.frenzy > 0 ? 2 : 1) /
+      (s.talent === 'lion' && s.player.hp < s.player.maxHp / 2 ? 1.45 : 1),
     reach: 1 + 0.12 * a.reach + 0.16 * prism,
     crit: 0.06 + 0.1 * a.focus + 0.12 * fang,
     regen: 0.3 + 0.8 * a.armor + heart,
@@ -40,7 +44,10 @@ export function stats(s) {
     magnet: 160 + 70 * a.magnet,
     charge: 1 + 0.25 * coil + 0.25 * a.flux,
     dashMax: 3.6 - 0.35 * a.flux,
-    summons: (s.hero === 'storm' ? 1 + a.main : 0) + (s.items.includes('swarm') ? 2 : 0),
+    summons:
+      (s.hero === 'storm' ? 1 + a.main : 0) +
+      (s.items.includes('swarm') ? 2 : 0) +
+      (s.talent === 'pact' ? 3 : 0),
   };
 }
 
@@ -142,6 +149,12 @@ const hints = {
   magnet: '走位收集经验',
 };
 function roll(s) {
+  if (s.level === 6 && !s.talent) {
+    const suggested = { ember: 'comet', frost: 'echo', storm: 'pact' }[s.hero];
+    return Object.values(TALENTS)
+      .filter((t) => t.hero === s.hero)
+      .map((t) => ({ ...t, recommended: t.id === suggested }));
+  }
   const available = priorities[s.hero].filter((id) => s.skills[id] < SKILLS[id].max);
   if (s.player.hp < s.player.maxHp * 0.42 && available.includes('armor')) {
     available.splice(available.indexOf('armor'), 1);
@@ -181,7 +194,10 @@ export function checkLevel(s) {
 }
 export function choose(s, id) {
   if (s.status !== 'levelup' || !s.choices.some((c) => c.id === id)) return false;
-  s.skills[id]++;
+  if (Object.hasOwn(TALENTS, id)) {
+    s.talent = id;
+    emit(s, 'awaken', s.player, { talent: id });
+  } else s.skills[id]++;
   s.status = 'playing';
   s.choices = [];
   refresh(s);

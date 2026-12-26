@@ -135,3 +135,55 @@ export const MASTERY = {
   frost: '齐射额外射出 1 支冰箭，穿透次数 +1',
   storm: '闪电多跳跃 1 次，召唤 1 只常驻雷灵',
 };
+
+// A single, mutually exclusive specialization changes how this hero plays.
+function talent(id, hero, name, desc, hint) {
+  return { id, hero, name, desc, hint, level: 1, max: 1 };
+}
+export const TALENTS = {
+  spin: talent('spin', 'ember', '烈焰回旋', '每次闪避结束，向四周劈出十二道贯穿焰刃。', '冲进敌群清场'),
+  lion: talent(
+    'lion',
+    'ember',
+    '狮心不灭',
+    '生命低于一半时，普攻吸血翻倍，攻击速度提高 45%。',
+    '残血反击'
+  ),
+  comet: talent(
+    'comet',
+    'ember',
+    '天坠重剑',
+    '每四斩在目标处降下重剑，造成三倍范围伤害。',
+    '持续压制强敌'
+  ),
+  winter: talent(
+    'winter',
+    'frost',
+    '寒霜足迹',
+    '闪避时在出发处留下冰爆，冻结周围敌人 2 秒。',
+    '拉开近身距离'
+  ),
+  needle: talent(
+    'needle',
+    'frost',
+    '裂空一箭',
+    '每三次齐射追加一支金箭，贯穿整条战线，造成四倍伤害。',
+    '对准首领爆发'
+  ),
+  echo: talent(
+    'echo',
+    'frost',
+    '霜影双生',
+    '每四次齐射召出两道幻影，各自向目标射出三支冰箭。',
+    '多角度夹击'
+  ),
+  spear: talent(
+    'spear',
+    'storm',
+    '贯天雷枪',
+    '大招额外落下四道雷暴，连续追踪精英和首领。',
+    '延长大招爆发'
+  ),
+  pact: talent('pact', 'storm', '雷灵契约', '立刻召唤三只额外雷灵，常驻身边并自主追敌。', '召唤流'),
+  vortex: talent('vortex', 'storm', '引力风暴', '每四次普攻生成风暴，吸拢附近小怪后引爆。', '聚怪连锁'),
+};
