@@ -46,6 +46,9 @@
 |A14B|Bash|ReplaceableTextures\PassiveButtons\PASBTNBash.blp|客户端|—|—|
 |ACtc|Slam|ReplaceableTextures\CommandButtons\BTNGolemThunderclap.blp|客户端|—|—|
 |Aamk|Attribute Bonus|ReplaceableTextures\PassiveButtons\PASBTNStatUp.blp|内嵌|—|—|
+|I0GX|Magical Bottle - Regeneration|ReplaceableTextures\CommandButtons\BTNBottle_Regeneration.blp|内嵌|—|—|
+|I0H0|Magical Bottle - Double Damage|ReplaceableTextures\CommandButtons\BTNBottle_DoubleDamage.blp|内嵌|—|—|
+|I0H1|Magical Bottle - Haste|ReplaceableTextures\CommandButtons\BTNBottle_Haste.blp|内嵌|—|—|
 |I0AW|Aegis of the Immortal|ReplaceableTextures\CommandButtons\BTNArcaniteArmor.blp|客户端|—|—|
 |I0AY|Aghanim's Scepter (Basic)|ReplaceableTextures\CommandButtons\BTNINV_Wand_05.blp|内嵌|—|—|
 |I099|Battle Fury|ReplaceableTextures\CommandButtons\BTNINV_ThrowingAxe_06.blp|内嵌|—|—|

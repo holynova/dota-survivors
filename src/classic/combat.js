@@ -1,7 +1,7 @@
 // No implicit character, skill loadout or unit substitution. Callers supply the
 // combatants, their classifications, spell parameters and world-unit scale.
 import { DT, distSq, clamp } from '../core/geometry.js';
-import { random, emit } from '../core/progression.js';
+import { random, emit } from '../core/events.js';
 
 const within = (a, b, r) => distSq(a, b) <= r * r;
 const alive = (e) => e.hp > 0 && !e.removed;
@@ -75,8 +75,9 @@ export function pickUp(s, hero, drop, reach) {
   return true;
 }
 const magicBlocked = (u) => u.magicImmune || u.status.immunity > 0;
-function damage(s, from, to, amount, type = 'magic') {
+export function damage(s, from, to, amount, type = 'magic') {
   if (!alive(to) || to.status.invulnerable || (type === 'magic' && magicBlocked(to))) return 0;
+  if (type === 'magic') amount *= 1 - (to.resist || 0);
   const dealt = Math.min(to.hp, Math.max(0, amount));
   to.hp -= dealt;
   emit(s, 'damage', to, { id: to.id, source: from.id, amount: dealt, damageType: type });
@@ -113,7 +114,8 @@ function restore(s, source, target, amount) {
 export function agility(s, u) {
   const passive = u.proximity;
   const close =
-    passive && s.units.some((e) => opponent(u, e) && e.kind === 'hero' && within(e, u, passive.range));
+    passive &&
+    s.units.some((e) => opponent(u, e) && e.kind === 'hero' && within(e, u, passive.range));
   return u.agility + (passive && !close ? passive.bonus : 0);
 }
 export function auraBonus(s, u) {
@@ -121,7 +123,8 @@ export function auraBonus(s, u) {
   let bonus = 0;
   for (const ally of s.units) {
     if (!ally.aura || !alive(ally) || ally.team !== u.team) continue;
-    if (u.kind === 'hero' || ally.status.aura) bonus = Math.max(bonus, agility(s, ally) * ally.aura);
+    if (u.kind === 'hero' || ally.status.aura)
+      bonus = Math.max(bonus, agility(s, ally) * ally.aura);
   }
   return bonus;
 }
@@ -154,7 +157,7 @@ export function attack(s, u, to, power) {
     u,
     to,
     (power + auraBonus(s, u)) * (crit ? u.critical.multiplier : 1),
-    'physical'
+    'physical',
   );
   if (hit && u.bash && alive(to) && random(s) < u.bash.chance && !magicBlocked(to)) {
     damage(s, u, to, u.bash.damage);
@@ -167,7 +170,11 @@ function jump(s, u, effect) {
   const { spell } = effect;
   const enemies = s.units.filter(
     (e) =>
-      opponent(u, e) && creature(e) && !e.hidden && !e.status.invulnerable && within(u, e, spell.radius)
+      opponent(u, e) &&
+      creature(e) &&
+      !e.hidden &&
+      !e.status.invulnerable &&
+      within(u, e, spell.radius),
   );
   const target = effect.first ?? enemies[Math.floor(random(s) * enemies.length)];
   effect.first = null;
@@ -186,7 +193,8 @@ function jump(s, u, effect) {
 function spin(s, u, effect) {
   const { spell } = effect;
   for (const e of s.units) {
-    if (opponent(u, e) && creature(e) && within(u, e, spell.radius)) damage(s, u, e, spell.dps * DT);
+    if (opponent(u, e) && creature(e) && within(u, e, spell.radius))
+      damage(s, u, e, spell.dps * DT);
   }
 }
 const verbs = new Set([
@@ -205,7 +213,8 @@ const verbs = new Set([
 const targeted = new Set(['jump', 'arc', 'bolt', 'net', 'heal']);
 export function cast(s, u, spell, target) {
   const op = spell.op;
-  if (!verbs.has(op) || !alive(u) || u.status.stun || u.status.silence || u.status.jumping) return false;
+  if (!verbs.has(op) || !alive(u) || u.status.stun || u.status.silence || u.status.jumping)
+    return false;
   const required = {
     spin: ['radius', 'dps', 'time'],
     ward: ['radius', 'fraction', 'time'],
@@ -235,7 +244,12 @@ export function cast(s, u, spell, target) {
       return false;
     if (op === 'heal') {
       if (target.team !== u.team || target.hp === target.maxHp) return false;
-    } else if (!opponent(u, target) || !creature(target) || target.hidden || target.status.invulnerable)
+    } else if (
+      !opponent(u, target) ||
+      !creature(target) ||
+      target.hidden ||
+      target.status.invulnerable
+    )
       return false;
   }
   if (op === 'gust' && (!target || !distSq(u, target))) return false;
@@ -250,7 +264,8 @@ export function cast(s, u, spell, target) {
   const enemies = s.units.filter((e) => opponent(u, e) && creature(e) && !e.status.invulnerable);
   // A passive proc belongs to a cast, never to each hit or bounce.
   if (u.field) {
-    for (const e of enemies) if (within(u, e, u.field.range)) damage(s, u, e, e.hp * u.field.fraction);
+    for (const e of enemies)
+      if (within(u, e, u.field.range)) damage(s, u, e, e.hp * u.field.fraction);
   }
   if (op === 'arc') {
     let origin = u,
@@ -264,11 +279,17 @@ export function cast(s, u, spell, target) {
       next = closest(
         enemies.filter((e) => alive(e) && !seen.has(e.id) && !e.hidden),
         origin,
-        spell.radius
+        spell.radius,
       );
     }
   } else if (op === 'bolt') {
-    s.effects.push({ op, source: u.id, target: target.id, spell, at: s.tick + duration(spell.delay) });
+    s.effects.push({
+      op,
+      source: u.id,
+      target: target.id,
+      spell,
+      at: s.tick + duration(spell.delay),
+    });
   } else if (op === 'global') {
     for (const e of enemies) if (e.kind === 'hero' && !e.hidden) damage(s, u, e, spell.damage);
   } else if (op === 'jump') {
@@ -343,8 +364,10 @@ function step(s) {
     if (op === 'bolt') {
       if (s.tick < effect.at) return true;
       const e = s.units.find((unit) => unit.id === effect.target);
-      if (e && alive(e) && damage(s, u, e, spell.damage) > 0)
+      if (e && alive(e) && damage(s, u, e, spell.damage) > 0) {
+        emit(s, 'lightning', e);
         expire(e, 'stun', Math.max(1, duration(spell.stun)));
+      }
       return false;
     }
     if (op === 'jump') {
@@ -366,7 +389,8 @@ function step(s) {
     }
     return s.tick < until;
   });
-  for (const [e, { u, fraction }] of healing) if (alive(e)) restore(s, u, e, e.maxHp * fraction * DT);
+  for (const [e, { u, fraction }] of healing)
+    if (alive(e)) restore(s, u, e, e.maxHp * fraction * DT);
   s.units = s.units.filter((e) => e.kind !== 'ward' || alive(e));
 }
 export function advanceEncounter(s, dt) {

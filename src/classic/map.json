@@ -654,6 +654,21 @@
       0
     ]
   },
+  "I0GX": {
+    "name": "Magical Bottle - Regeneration",
+    "embedded": true,
+    "gold": 700
+  },
+  "I0H0": {
+    "name": "Magical Bottle - Double Damage",
+    "embedded": true,
+    "gold": 700
+  },
+  "I0H1": {
+    "name": "Magical Bottle - Haste",
+    "embedded": true,
+    "gold": 700
+  },
   "I0AW": {
     "name": "Aegis of the Immortal",
     "embedded": false,

@@ -132,7 +132,7 @@ const roster = {
   U00F: ['A06I', 'A06K', 'A06D', 'A0FL'],
   n00L: ['ANss', 'A14B', 'ACtc'],
 };
-const gear = 'I0AW I0AY I099 I0BE I08G I08H I095 I0MI I0GJ I08O I0AP I047 I044 I048'.split(' ');
+const gear = 'I0GX I0H0 I0H1 I0AW I0AY I099 I0BE I08G I08H I095 I0MI I0GJ I08O I0AP I047 I044 I048'.split(' ');
 const book = {},
   rows = [
     '# DotA v6.83d 资源对照表',
