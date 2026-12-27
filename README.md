@@ -1,8 +1,10 @@
 # DotA 幸存者 · 6.83d
 
-本地 v0.2.0，依据用户提供的《DotA v6.83d.w3x》改编。选剑圣、卓尔游侠、众神之王、斧王或屠夫，守住中路，击败最后一只肉山。支持 10 分钟经典和 90 秒试炼。提前击杀仍需坚持至计时结束，超时还有肉山存活就进入决战。
+v0.2.0，依据用户提供的《DotA v6.83d.w3x》改编。选剑圣、卓尔游侠、众神之王、斧王或屠夫，守住中路，击败最后一只肉山。支持 10 分钟经典和 90 秒试炼。提前击杀仍需坚持至计时结束，超时还有肉山存活就进入决战。
 
-[本地试玩](http://127.0.0.1:5197/) · [地图对照表](docs/map-assets.md) · [实战规则和验收记录](docs/allstars.md)
+[English](README.en.md) · [GitHub](https://github.com/holynova/dota-survivors) · [地图对照表](docs/map-assets.md) · [实战规则和验收记录](docs/allstars.md)
+
+![DotA 幸存者的五英雄酒馆](assets/screenshot.png)
 
 ## 开始
 

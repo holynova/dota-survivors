@@ -1,7 +1,9 @@
 import { cp, readFile, readdir, writeFile } from 'node:fs/promises';
 const root = new URL('../dist/', import.meta.url);
 const get = (path, encoding = 'utf8') => readFile(new URL(path, root), encoding);
-let html = await get('index.html');
+await cp(new URL("../assets/screenshot.png", import.meta.url), new URL("preview.png", root));
+// Keep the local file independent of the live tracker and remote resources.
+let html = (await get('index.html')).replace(/<script\b[^>]*data-website-id[^>]*><\/script>/g, '');
 const assets = {};
 for (const dir of ['dota', 'audio']) {
   await cp(new URL('../public/' + dir, import.meta.url), new URL(dir, root), { recursive: true });
@@ -17,6 +19,7 @@ for (const dir of ['dota', 'audio']) {
 const css = await get(html.match(/href="([^"]+\.css)"/)[1]);
 const js = await get(html.match(/src="([^"]+\.js)"/)[1]);
 html = html
+  .replace(/<link rel="icon"[^>]*>/, () => '<link rel="icon" href="' + assets['dota/Nbbc.webp'] + '">')
   .replace(/<link rel="stylesheet"[^>]*>/, () => '<style>' + css + '</style>')
   .replace(/<script [^>]+><\/script>/, '')
   .replace(

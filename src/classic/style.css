@@ -1150,3 +1150,19 @@ div.entry {
     font-size: 14px;
   }
 }
+.credits {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4em;
+  font: 13px/1.5 system-ui, sans-serif;
+  color: #bbb8ad;
+}
+.credits a {
+  padding-block: 4px;
+  color: #e3c68a;
+  text-underline-offset: 3px;
+}
+@media (orientation: landscape) and (max-height: 510px) and (min-width: 600px) {
+  .tavern .credits { grid-column: 1 / -1; }
+}

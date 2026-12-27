@@ -134,6 +134,7 @@ function showHome() {
  <footer><div class="modes">${[600, 90].map((t) => button('mode', t === 600 ? '经典 · 10 分钟' : '试炼 · 90 秒', t, t === duration ? 'selected' : '')).join('')}</div>
  ${button('start', svg('blades') + '进入战场', '', 'primary')}
  ${resume ? button('resume', `继续上局　${heroes[resume.hero][0]} · Lv.${resume.level}　${clock(resume.tick / 60)}`, '', 'resume') : ''}</footer>
+ <div class="credits"><span>v${__GAME_VERSION__}</span><a href="https://github.com/holynova/dota-survivors" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
  </main>`;
 }
 function overlay(title, body, action = 'back') {
