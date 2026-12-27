@@ -1,0 +1,727 @@
+{
+  "Nbbc": {
+    "name": "Juggernaut",
+    "embedded": false,
+    "spells": [
+      "A05G",
+      "A047",
+      "A00K",
+      "A0M1"
+    ],
+    "AGI": 26,
+    "STR": 20,
+    "INT": 14,
+    "STRplus": 1.9,
+    "AGIplus": 2.4,
+    "INTplus": 1.4,
+    "spd": 305,
+    "range": 128
+  },
+  "Nbrn": {
+    "name": "Drow Ranger",
+    "embedded": false,
+    "spells": [
+      "A026",
+      "A2WF",
+      "A2O2",
+      "A0VC"
+    ],
+    "AGI": 26,
+    "STR": 17,
+    "INT": 15,
+    "STRplus": 1.9,
+    "AGIplus": 1.9,
+    "INTplus": 1.4,
+    "spd": 300,
+    "range": 625
+  },
+  "Hmbr": {
+    "name": "Lord of Olympus",
+    "embedded": false,
+    "spells": [
+      "A020",
+      "A2WQ",
+      "A0N5",
+      "A29G"
+    ],
+    "AGI": 11,
+    "STR": 19,
+    "INT": 20,
+    "STRplus": 2.3,
+    "AGIplus": 1.2,
+    "INTplus": 2.7,
+    "spd": 295,
+    "range": 350
+  },
+  "ugho": {
+    "name": "Ghoul",
+    "embedded": false,
+    "spells": [],
+    "AGI": null,
+    "STR": null,
+    "INT": null,
+    "STRplus": null,
+    "AGIplus": null,
+    "INTplus": null,
+    "spd": 325,
+    "range": 100
+  },
+  "unec": {
+    "name": "Necromancer",
+    "embedded": false,
+    "spells": [],
+    "AGI": null,
+    "STR": null,
+    "INT": null,
+    "STRplus": null,
+    "AGIplus": null,
+    "INTplus": null,
+    "spd": 325,
+    "range": 500
+  },
+  "ncnk": {
+    "name": "Centaur Khan",
+    "embedded": false,
+    "spells": [
+      "Awrs"
+    ],
+    "AGI": null,
+    "STR": null,
+    "INT": null,
+    "STRplus": null,
+    "AGIplus": null,
+    "INTplus": null,
+    "spd": 320,
+    "range": 100
+  },
+  "ndtw": {
+    "name": "Dark Troll Warlord",
+    "embedded": false,
+    "spells": [
+      "ACen"
+    ],
+    "AGI": null,
+    "STR": null,
+    "INT": null,
+    "STRplus": null,
+    "AGIplus": null,
+    "INTplus": null,
+    "spd": 320,
+    "range": 500
+  },
+  "nfsh": {
+    "name": "Forest Troll High Priest",
+    "embedded": false,
+    "spells": [
+      "Anh1"
+    ],
+    "AGI": null,
+    "STR": null,
+    "INT": null,
+    "STRplus": null,
+    "AGIplus": null,
+    "INTplus": null,
+    "spd": 290,
+    "range": 600
+  },
+  "edry": {
+    "name": "Druid of the Talon",
+    "embedded": false,
+    "spells": [],
+    "AGI": null,
+    "STR": null,
+    "INT": null,
+    "STRplus": null,
+    "AGIplus": null,
+    "INTplus": null,
+    "spd": 325,
+    "range": 500
+  },
+  "o00C": {
+    "name": "Healing Ward - Level 1",
+    "embedded": false,
+    "spells": [],
+    "AGI": null,
+    "STR": null,
+    "INT": null,
+    "STRplus": null,
+    "AGIplus": null,
+    "INTplus": null,
+    "spd": 450,
+    "range": 0
+  },
+  "Opgh": {
+    "name": "Axe",
+    "embedded": false,
+    "spells": [
+      "A0I6",
+      "A0S1",
+      "A0C6",
+      "A0E2"
+    ],
+    "AGI": 20,
+    "STR": 25,
+    "INT": 18,
+    "STRplus": 2.5,
+    "AGIplus": 2.2,
+    "INTplus": 1.6,
+    "spd": 290,
+    "range": 128
+  },
+  "U00F": {
+    "name": "Butcher",
+    "embedded": false,
+    "spells": [
+      "A06I",
+      "A06K",
+      "A06D",
+      "A0FL"
+    ],
+    "AGI": 14,
+    "STR": 25,
+    "INT": 14,
+    "STRplus": 3.2,
+    "AGIplus": 1.5,
+    "INTplus": 1.5,
+    "spd": 285,
+    "range": 128
+  },
+  "n00L": {
+    "name": "Roshan",
+    "embedded": false,
+    "spells": [
+      "ANss",
+      "A14B",
+      "ACtc"
+    ],
+    "AGI": null,
+    "STR": null,
+    "INT": null,
+    "STRplus": null,
+    "AGIplus": null,
+    "INTplus": null,
+    "spd": 270,
+    "range": 200
+  },
+  "A05G": {
+    "name": "Blade Fury",
+    "embedded": false,
+    "key": "F",
+    "cd": [
+      30,
+      26,
+      22,
+      18
+    ],
+    "cost": [
+      120,
+      110,
+      100,
+      90
+    ]
+  },
+  "A047": {
+    "name": "Healing Ward",
+    "embedded": false,
+    "key": "G",
+    "cd": [
+      60,
+      60,
+      60,
+      60
+    ],
+    "cost": [
+      120,
+      125,
+      130,
+      135
+    ]
+  },
+  "A00K": {
+    "name": "Blade Dance",
+    "embedded": true,
+    "cd": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cost": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "A0M1": {
+    "name": "Omnislash",
+    "embedded": true,
+    "key": "E",
+    "cd": [
+      130,
+      120,
+      110,
+      9
+    ],
+    "cost": [
+      200,
+      275,
+      350,
+      75
+    ]
+  },
+  "A026": {
+    "name": "Frost Arrows",
+    "embedded": false,
+    "key": "R",
+    "cd": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cost": [
+      12,
+      12,
+      12,
+      12
+    ]
+  },
+  "A2WF": {
+    "name": "Gust",
+    "embedded": true,
+    "key": "E",
+    "cd": [
+      13,
+      13,
+      13,
+      13
+    ],
+    "cost": [
+      90,
+      90,
+      90,
+      90
+    ]
+  },
+  "A2O2": {
+    "name": "Trueshot Aura",
+    "embedded": false,
+    "key": "T",
+    "cd": [
+      120,
+      120,
+      120,
+      120
+    ],
+    "cost": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "A0VC": {
+    "name": "Marksmanship",
+    "embedded": true,
+    "cd": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cost": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "A020": {
+    "name": "Arc Lightning",
+    "embedded": false,
+    "key": "C",
+    "cd": [
+      1.75,
+      1.75,
+      1.75,
+      1.75
+    ],
+    "cost": [
+      65,
+      70,
+      75,
+      80
+    ]
+  },
+  "A2WQ": {
+    "name": "Lightning Bolt",
+    "embedded": true,
+    "key": "G",
+    "cd": [
+      6,
+      6,
+      6,
+      6
+    ],
+    "cost": [
+      75,
+      95,
+      115,
+      135
+    ]
+  },
+  "A0N5": {
+    "name": "Static Field",
+    "embedded": true,
+    "cd": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cost": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "A29G": {
+    "name": "Thundergod's Wrath",
+    "embedded": true,
+    "key": "W",
+    "cd": [
+      90,
+      90,
+      90,
+      0
+    ],
+    "cost": [
+      225,
+      325,
+      450,
+      0
+    ]
+  },
+  "Awrs": {
+    "name": "War Stomp",
+    "embedded": false,
+    "key": "T",
+    "cd": [
+      20,
+      0,
+      0,
+      0
+    ],
+    "cost": [
+      100,
+      0,
+      0,
+      0
+    ]
+  },
+  "ACen": {
+    "name": "Ensnare",
+    "embedded": false,
+    "key": "E",
+    "cd": [
+      20,
+      0,
+      0,
+      0
+    ],
+    "cost": [
+      150,
+      0,
+      0,
+      0
+    ]
+  },
+  "Anh1": {
+    "name": "Heal",
+    "embedded": false,
+    "key": "E",
+    "cd": [
+      0.5,
+      0,
+      0,
+      0
+    ],
+    "cost": [
+      5,
+      0,
+      0,
+      0
+    ]
+  },
+  "A0I6": {
+    "name": "Berserker's Call",
+    "embedded": true,
+    "key": "E",
+    "cd": [
+      16,
+      14,
+      12,
+      10
+    ],
+    "cost": [
+      80,
+      90,
+      100,
+      110
+    ]
+  },
+  "A0S1": {
+    "name": "Battle Hunger",
+    "embedded": false,
+    "key": "R",
+    "cd": [
+      20,
+      15,
+      10,
+      5
+    ],
+    "cost": [
+      75,
+      75,
+      75,
+      75
+    ]
+  },
+  "A0C6": {
+    "name": "Counter Helix",
+    "embedded": true,
+    "cd": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cost": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "A0E2": {
+    "name": "Culling Blade",
+    "embedded": false,
+    "key": "C",
+    "cd": [
+      75,
+      65,
+      55,
+      9
+    ],
+    "cost": [
+      60,
+      120,
+      180,
+      120
+    ]
+  },
+  "A06I": {
+    "name": "Meat Hook",
+    "embedded": false,
+    "key": "T",
+    "cd": [
+      14,
+      13,
+      12,
+      11
+    ],
+    "cost": [
+      110,
+      120,
+      130,
+      140
+    ]
+  },
+  "A06K": {
+    "name": "Rot",
+    "embedded": false,
+    "key": "R",
+    "cd": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cost": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "A06D": {
+    "name": "Flesh Heap",
+    "embedded": false,
+    "cd": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cost": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "A0FL": {
+    "name": "Dismember",
+    "embedded": false,
+    "key": "D",
+    "cd": [
+      30,
+      30,
+      30,
+      0
+    ],
+    "cost": [
+      100,
+      130,
+      170,
+      0
+    ]
+  },
+  "ANss": {
+    "name": "Spell Shield",
+    "embedded": false,
+    "cd": [
+      15,
+      0,
+      0,
+      0
+    ],
+    "cost": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "A14B": {
+    "name": "Bash",
+    "embedded": false,
+    "cd": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cost": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "ACtc": {
+    "name": "Slam",
+    "embedded": false,
+    "key": "L",
+    "cd": [
+      6,
+      6,
+      6,
+      0
+    ],
+    "cost": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "Aamk": {
+    "name": "Attribute Bonus",
+    "embedded": true,
+    "cd": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cost": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "I0AW": {
+    "name": "Aegis of the Immortal",
+    "embedded": false,
+    "gold": 0
+  },
+  "I0AY": {
+    "name": "Aghanim's Scepter (Basic)",
+    "embedded": true,
+    "gold": 4200
+  },
+  "I099": {
+    "name": "Battle Fury",
+    "embedded": true,
+    "gold": 4350
+  },
+  "I0BE": {
+    "name": "Mjollnir",
+    "embedded": true,
+    "gold": 5700
+  },
+  "I08G": {
+    "name": "Yasha",
+    "embedded": true,
+    "gold": 2050
+  },
+  "I08H": {
+    "name": "Sange",
+    "embedded": true,
+    "gold": 2050
+  },
+  "I095": {
+    "name": "Sange and Yasha",
+    "embedded": true,
+    "gold": 4100
+  },
+  "I0MI": {
+    "name": "Arcane Boots",
+    "embedded": true,
+    "gold": 1450
+  },
+  "I0GJ": {
+    "name": "Phase Boots",
+    "embedded": true,
+    "gold": 1350
+  },
+  "I08O": {
+    "name": "Blade Mail",
+    "embedded": true,
+    "gold": 2200
+  },
+  "I0AP": {
+    "name": "Magical Bottle - 3/3",
+    "embedded": true,
+    "gold": 700
+  },
+  "I047": {
+    "name": "Chainmail",
+    "embedded": true,
+    "gold": 550
+  },
+  "I044": {
+    "name": "Blade of Alacrity",
+    "embedded": true,
+    "gold": 1000
+  },
+  "I048": {
+    "name": "Claymore",
+    "embedded": true,
+    "gold": 1400
+  }
+}

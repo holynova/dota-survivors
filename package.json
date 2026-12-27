@@ -1,5 +1,19 @@
 {
- "name":"dota-survivors","version":"0.1.0","private":true,"type":"module",
- "scripts":{"dev":"vite --host 127.0.0.1 --port 5197 --strictPort","build":"vite build --base=./ && node tools/standalone.mjs","test":"node --test tests/*.test.js","balance":"node tools/balance.mjs","test:ui":"node tools/smoke.mjs"},
- "devDependencies":{"vite":"^7.3.0","sharp":"^0.34.5","playwright":"^1.56.0"}
+ "name": "dota-survivors",
+ "version": "0.1.0",
+ "private": true,
+ "type": "module",
+ "scripts": {
+  "dev": "vite --host 127.0.0.1 --port 5197 --strictPort",
+  "build": "vite build --base=./ && node tools/standalone.mjs",
+  "test": "node --test tests/*.test.js",
+  "balance": "node tools/balance.mjs",
+  "test:ui": "node tools/smoke.mjs"
+ },
+ "devDependencies": {
+  "mdx-m3-viewer": "5.12.0",
+  "playwright": "^1.56.0",
+  "sharp": "^0.34.5",
+  "vite": "^7.3.0"
+ }
 }
