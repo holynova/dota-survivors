@@ -2,18 +2,22 @@
 
 v0.2.0，依据用户提供的《DotA v6.83d.w3x》改编。选剑圣、卓尔游侠、众神之王、斧王或屠夫，守住中路，击败最后一只肉山。支持 10 分钟经典和 90 秒试炼。提前击杀仍需坚持至计时结束，超时还有肉山存活就进入决战。
 
-[English](README.en.md) · [GitHub](https://github.com/holynova/dota-survivors) · [地图对照表](docs/map-assets.md) · [实战规则和验收记录](docs/allstars.md)
+[在线试玩](https://dota-survivors.xiaosang.cc/) · [English](README.en.md) · [GitHub](https://github.com/holynova/dota-survivors) · [地图对照表](docs/map-assets.md) · [实战规则和验收记录](docs/allstars.md)
 
 ![DotA 幸存者的五英雄酒馆](assets/screenshot.png)
 
+<a href="https://dota-survivors.xiaosang.cc/"><img src="assets/qr.png" width="150" alt="扫码试玩 DotA 幸存者"></a>
+
 ## 开始
 
-- 用浏览器打开 `dist/DotA幸存者.html` 可直接离线游玩。开发环境使用 Node 22.12 以上，执行 `pnpm install --frozen-lockfile`、`pnpm run dev`。
+- 执行 `pnpm run build` 后，用浏览器打开 `dist/DotA幸存者.html` 可直接离线游玩。开发环境使用 Node 22.12 以上，执行 `pnpm install --frozen-lockfile`、`pnpm run dev`。
 - WASD、方向键或在战场按住拖动走位。普攻自动进行。点击技能，按图标上的热键或数字 1 到 4 施法。默认自动释放，右下可切换手动。
 - B 或点金币打开商店。金币和经验自动结算。六格装备可补差价升级、半价卖出。魔瓶自动喝，耗尽腾出格子。Esc 或空格暂停。
-- 经典局每 5 秒、升级、暂停或离开时存档。新开经典局会先确认替换。试炼不会覆盖经典局。开发地址和离线文件使用各自的浏览器存储。旧原型存档保留在原有键名，无法跨版本加载。
+- 经典局每 5 秒、升级、暂停或离开时存档。新开经典局会先确认替换。试炼不会覆盖经典局。在线版、本地开发地址和离线文件各自保存进度，不会自动同步。旧原型存档保留在原有键名，无法跨版本加载。
 
 ## 原图和改编
+
+这是非官方同人项目。仓库不包含原地图文件或魔兽客户端，原图和游戏名称的权利归各自权利人所有。
 
 地图读取脚本核验指定文件的 SHA-256，只读 MPQ 档案、对象表和图片。导入了 57 个战斗相关条目，保留对象编号、技能归属、英雄初始属性和成长、物价及部分技能的各级参数。四块载入图、地图缩略图和 26 张图标直接来自附件。20 个英雄技能中有 9 个使用原图标。未打包的 11 张技能图标、头像、动作、中路场景与不朽盾图标用像素风格绘制。原始 3D 模型需要魔兽客户端档案，详见对照表。
 
